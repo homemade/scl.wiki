@@ -39,7 +39,7 @@ It's important to note that a declaration must be a assigned to a number, a stri
 thing = someThing
 ```
 
-because `someThing` has no meaning to the parser, _even if it was defined earlier in the scope_. If you want dynamic assignments of that nature, you need to use [variables FIXME](/scl/variables).
+because `someThing` has no meaning to the parser, _even if it was defined earlier in the scope_. If you want dynamic assignments of that nature, you need to use [variables](https://github.com/homemade/scl/wiki/Variables).
 
 ## Heredocs
 
