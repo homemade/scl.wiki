@@ -1,4 +1,4 @@
-SCL is arranged into _blocks_, each of one which contains zero or more _statements_. SCL uses whitespace indentation, rather than curly braces or keywords, to delimit blocks. An increase in indentation comes after certain statements; a decrease in indentation signifies the end of the current block. In that way, it's quite similar to [Python](https://www.python.org/). Blocks determine sections for the output configuration, and they also contribute to [scope FIXME](/scl/blocksAndScope).
+SCL is arranged into _blocks_, each of one which contains zero or more _statements_. SCL uses whitespace indentation, rather than curly braces or keywords, to delimit blocks. An increase in indentation comes after certain statements; a decrease in indentation signifies the end of the current block. In that way, it's quite similar to [Python](https://www.python.org/). Blocks determine sections for the output configuration, and they also contribute to [scope](https://github.com/homemade/scl/wiki/Blocks-and-scope).
 
 ## Basic block structure
 
@@ -27,7 +27,7 @@ That's valid SCL, but probably meaningless in any real world application. The im
 
 There is no limit to block nesting, though it's generally kept fairly shallow for the purposes of readability. Every concept in SCL is built on the block structure, including more sophisticated topics like [mixins](/scl/mixins) and [variables](/scl/variables).
 
-It's worth noting that SCL is line-based. That is, it accepts only one statement per line, and it expects each line to be a complete statement, blank like or comment. The only exception to the rule is [heredocs](https://en.wikipedia.org/wiki/Here_document), which are covered on the [literals FIXME](fixme) page.
+It's worth noting that SCL is line-based. That is, it accepts only one statement per line, and it expects each line to be a complete statement, blank like or comment. The only exception to the rule is [heredocs](https://en.wikipedia.org/wiki/Here_document), which are covered on the [literals](https://github.com/homemade/scl/wiki/Literals#heredocs) page.
 
 ## Indentation
 
@@ -70,7 +70,7 @@ Aside from making the language flexible, this allows for two distinct 'dialects'
 
 ## Comments
 
-SCL supports C/C++ style block and line comments and hash comments. C-style like comments (`//`) are generally preferable for short comments because they're more consistent with other languages, and C-style block comments are used before [mixins FIXME](/scl/mixins) to export documentation. C-Style comments will be omitted from the resulting HCL, but hash comments will be passed through. Note that, since they are part of the HCL, hash comments are subject to variable interpolation.
+SCL supports C/C++ style block and line comments and hash comments. C-style like comments (`//`) are generally preferable for short comments because they're more consistent with other languages, and C-style block comments are used before [mixins](https://github.com/homemade/scl/wiki/Mixins) to export documentation. C-Style comments will be omitted from the resulting HCL, but hash comments will be passed through. Note that, since they are part of the HCL, hash comments are subject to variable interpolation.
 
 Some examples of valid comments:
 
@@ -121,7 +121,7 @@ block3 {
 
 ## Variables
 
-[Variables FIXME](/scl/variables) are interpolated at compile time, meaning that the value they represent will be replaced with their underlying value.
+[Variables](https://github.com/homemade/scl/wiki/Variables) are interpolated at compile time, meaning that the value they represent will be replaced with their underlying value.
 
 A simple use of a variable might look like this:
 
@@ -153,11 +153,11 @@ block
   value = "value"
 ```
 
-Variables can be escaped by placing a backslash in front of the variable declaration (`\$myvar`), using two dollar signs (`$$myvar`) or by wrapping them in backticks. There is also an alternate `${myvar}` syntax to help with complex interpolation. See the [Variables FIXME](/scl/variables) section for full documentation.
+Variables can be escaped by placing a backslash in front of the variable declaration (`\$myvar`), using two dollar signs (`$$myvar`) or by wrapping them in backticks. There is also an alternate `${myvar}` syntax to help with complex interpolation. See the [Variables](https://github.com/homemade/scl/wiki/Variables) section for full documentation.
 
 ## Function calls
 
-As you'll see in the [mixins FIXME](/scl/mixins) section, _function calls_ form the basic of idiomatic SCL programming. A function call's signature is `name([<arg1[,argX...]])`, where `name` is the name of the function. Arguments are separated by commas.
+As you'll see in the [mixins](https://github.com/homemade/scl/wiki/Mixins) section, _function calls_ form the basic of idiomatic SCL programming. A function call's signature is `name([<arg1[,argX...]])`, where `name` is the name of the function. Arguments are separated by commas.
 
 For example, you might call a simple function like this:
 
@@ -191,7 +191,7 @@ This might initially seem like an arbitrarily complicated set of rules, but it b
 
 ### Mixins
 
-_(See also the [mixins FIXME](/scl/mixins) documentation)_
+_(See also the [mixins](https://github.com/homemade/scl/wiki/Mixins) documentation)_
 
 Mixins are the cornerstone of SCL programming. They define drop-in features of the language, and allow for radical DRYness. A mixin is defined with the following signature:
 
