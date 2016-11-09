@@ -1,6 +1,6 @@
 SCL is arranged into _blocks_, each of one which contains zero or more _statements_. SCL uses whitespace indentation, rather than curly braces or keywords, to delimit blocks. An increase in indentation comes after certain statements; a decrease in indentation signifies the end of the current block. In that way, it's quite similar to [Python](https://www.python.org/). Blocks determine sections for the output configuration, and they also contribute to [scope](https://github.com/homemade/scl/wiki/Blocks-and-scope).
 
-## Basic block structure
+## Block structure
 
 Let's take a look at a very simple set of blocked statements:
 
