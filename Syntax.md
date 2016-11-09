@@ -1,0 +1,87 @@
+SCL is arranged into _blocks_, each of one which contains zero or more _statements_. SCL uses whitespace indentation, rather than curly braces or keywords, to delimit blocks. An increase in indentation comes after certain statements; a decrease in indentation signifies the end of the current block. In that way, it's quite similar to [Python](https://www.python.org/). Blocks determine sections for the output configuration, and they also contribute to [scope FIXME](/scl/blocksAndScope).
+
+## Basic block structure
+
+Let's take a look at a very simple set of blocked statements:
+
+``` scl
+block1
+    declaration_statement_in_block1 = "declaration value"
+
+    block2
+        another_declaration_statement_in_block2 = "declaration value"
+
+declaration_statement_without_a_block = "declaration value"
+```
+
+That's valid SCL, but probably meaningless in any real world application. The important thing to understand is the hierarchy of entities being created here. You can think of it looking a bit like this:
+
+```
+<root>
+|-- block1
+|   |-- declaration_statement_in_block1
+|   +-- block2
+|       +-- another_declaration_statement_in_block2
++-- declaration_statement_without_a_block
+```
+
+There is no limit to block nesting, though it's generally kept fairly shallow for the purposes of readability. Every concept in SCL is built on the block structure, including more sophisticated topics like [mixins](/scl/mixins) and [variables](/scl/variables).
+
+It's worth noting that SCL is line-based. That is, it accepts only one statement per line, and it expects each line to be a complete statement, blank like or comment. The only exception to the rule is [heredocs](https://en.wikipedia.org/wiki/Here_document), which are covered on the [literals FIXME](fixme) page.
+
+## Indentation
+
+Obviously the block structure is predicated on consistent indentation. The measurement used by the SCL parser is the _total number of whitespace characters from the start of the line_. SCL treats tabs and spaces both as a single character, and makes no educated guesses as to the width of tabs. What that means functionally is that you can't mix tabs and spaces. SCL has no mandatory standard, but tabs require fewer characters.
+
+That said, blocks are identified by a _difference_ in indentation between lines, not by a global level of indentation.  This code, for example, works as if all the indentation were the same:
+
+``` scl
+block1
+    key = "value"
+
+block2
+  key = "value"
+```
+
+SCL doesn't care that the two `key = "value"` lines have different indentation to each other; it only cares they they have different indentation to the lines above them.
+
+## Curly braces
+
+In SCL, braces are optional, as long as any curly braces are in ["one true brace style"](https://en.wikipedia.org/wiki/Indent_style#Variant:_1TBS) (meaning that the opening brace must appear at the end of a block declaration, and the closing brace must appear on its own line) and the file is still indented properly.
+
+Furthermore, you don't have to be consistent with braces: you can use them in some places but not others, or in outer blocks but not inner ones. SCL only cares about indentation; it's not interested in braces.
+
+This is perfectly valid SCL:
+
+``` scl
+block {
+    key = "value"
+
+    innerBlock
+        something = 1
+
+        eventMoreInnerBlock {
+            somethingElse = 2
+    	}
+}
+```
+
+Aside from making the language flexible, this allows for two distinct 'dialects' of SCL: the 'High' brace-less SCL and the 'Low' braced SCL. Though there is no technical distinction at a language or transpiler level, the dialects are often used to distinguish different flavours of code. For example, you might use the high dialect for 'proper' code and the low dialect for hacks; or one for server config and the other for client config. Again, there is no formal standard, but switching between the dialects can have utility.
+
+## Comments
+
+SCL supports C/C++ style block and line comments and hash comments. C-style like comments (`//`) are generally preferable for short comments because they're more consistent with other languages, and C-style block comments are used before [mixins](/scl/mixins) to export documentation.
+
+Some examples of valid comments:
+
+``` scl
+// This is C-style line comment
+block1
+    block2 // ...And so is this
+        # This is also a valid comment
+        somethingElse = 1
+
+// Multiple
+// lines can be
+// commented like this
+```
