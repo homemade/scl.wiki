@@ -1,6 +1,6 @@
 Variables in SCL are represented as a series of numbers, letters and underscores prefixed with a `$`. Variable names (the bit after the `$`) can start with any character, including numbers. Variables are case sensitive.
 
-An alternate form of variable expression, used in complex operations, is of the form `${variable_name}`. This is useful mostly for concatenation, but it can be used anywhere.
+An alternate form of variable expression, used in complex operations, is of the form `${variable_name}`. This is useful mostly for [concatenation](#interpolation), but it can be used anywhere.
 
 Even though SCL looks like a bit like functional language, the value of variables is mutable. You can assign one value in one place and then re-assign it in another. Variables will hold their value throughout their [block scope FIXME](/scl/blocksAndScope).
 
