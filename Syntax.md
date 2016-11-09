@@ -118,3 +118,85 @@ block3 {
   arg2 = "default"
 }
 ```
+
+## Variables
+
+[Variables FIXME](/scl/variables) are interpolated at compile time, meaning that the value they represent will be replaced with their underlying value.
+
+A simple use of a variable might look like this:
+
+``` scl
+$myVar1 = "value"
+$myVar2 = value
+
+block
+    key = $myVar1 // This is interpolated to 'key = "value"'
+
+block
+    key = $myVar2 // This is interpolated as 'key = value'
+```
+
+They can be used anywhere in SCL, including block declarations. For example, this is valid SCL:
+
+``` scl
+$myBlockName = block
+$myValue     = "value"
+
+$myBlockName
+	value = $myValue
+```
+
+Which results in the HCL:
+
+``` hcl
+block
+  value = "value"
+```
+
+Variables can be escaped by placing a backslash in front of the variable declaration (`\$myvar`), using two dollar signs (`$$myvar`) or by wrapping them in backticks. There is also an alternate `${myvar}` syntax to help with complex interpolation. See the [Variables FIXME](/scl/variables) section for full documentation.
+
+## Function calls
+
+As you'll see in the [mixins FIXME](/scl/mixins) section, _function calls_ form the basic of idiomatic SCL programming. A function call's signature is `name([<arg1[,argX...]])`, where `name` is the name of the function. Arguments are separated by commas.
+
+For example, you might call a simple function like this:
+
+``` scl
+block
+    myFunction("some value", "some other value")
+```
+
+If a function call opens a new block (which is fairly common), then it can optionally be (and usually is) followed by a `:`. If it also has no arguments, then the parentheses can be omitted from the call. An example of this might look like:
+
+``` scl
+blockFunctionWithPararms("some value"):
+    key = value
+
+blockFunctionWithoutParams:
+    key = value
+
+// This is also valid
+blockFunctionWithPararms("some value")
+    key = value
+```
+
+Function calls that _don't_ open new blocks must be called with parentheses, even if they have no arguments:
+
+``` scl
+block
+    myFunction()
+```
+
+This might initially seem like an arbitrarily complicated set of rules, but it becomes intuitive very quickly.
+
+### Mixins
+
+_(See also the [mixins FIXME](/scl/mixins) documentation)_
+
+Mixins are the cornerstone of SCL programming. They define drop-in features of the language, and allow for radical DRYness. A mixin is defined with the following signature:
+
+``` scl
+@name([$arg1[,$argX...]])
+```
+
+Once defined, a mixin can be invoked using a function call (see above), provided it's in scope.
