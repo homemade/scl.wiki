@@ -25,6 +25,8 @@ natural variables.
 
 In addition to the language itself, there is a useful command-line tool than can compile your .scl files and write the output to the terminal, run gold standard tests against you code, and even fetch libraries of code from public version control systems. The syntax of SCL has been carefully designed to promote use in real world projects, and is clearly described in this wiki.
 
+Finally, SCL libraries can be automatically documented, much like Go can be documented with the [godoc](https://godoc.org/golang.org/x/tools/cmd/godoc) tool. If you're building an application with a complex standard library, you're likely to want user documentation. The SCL Go package can generate that for you automatically.
+
 ## SCL in action
 
 SCL is the product of _Sepia_, a currently closed-source application for building web applications. This is a bit of valid, tested SCL code that configures a simple application in that system:
