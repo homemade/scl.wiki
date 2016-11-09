@@ -2,7 +2,7 @@ Variables in SCL are represented as a series of numbers, letters and underscores
 
 An alternate form of variable expression, used in complex operations, is of the form `${variable_name}`. This is useful mostly for [concatenation](#interpolation), but it can be used anywhere.
 
-Even though SCL looks like a bit like functional language, the value of variables is mutable. You can assign one value in one place and then re-assign it in another. Variables will hold their value throughout their [block scope FIXME](/scl/blocksAndScope).
+Even though SCL looks like a bit like functional language, the value of variables is mutable. You can assign one value in one place and then re-assign it in another. Variables will hold their value throughout their [block scope](https://github.com/homemade/scl/wiki/Blocks-and-scope).
 
 ## Assignment
 
@@ -16,7 +16,7 @@ If the variable exists in the current scope, then the value will be assigned to 
 
 ## Creation
 
-If you want to create a 'new' variable (that is, one that unique within its [block scope FIXME](/scl/blocksAndScope)), you can use the `:=` operator. This works in almost the same way as the `=` operator, except that it always creates a variable (or replaces one with the same name).
+If you want to create a 'new' variable (that is, one that unique within its [block scope](https://github.com/homemade/scl/wiki/Blocks-and-scope)), you can use the `:=` operator. This works in almost the same way as the `=` operator, except that it always creates a variable (or replaces one with the same name).
 
 An example might be:
 
@@ -24,7 +24,7 @@ An example might be:
 $myVar := 1
 ```
 
-See [blocks and scope FIXME](/scl/blocksAndScope) to understand the utility of creating new variables.
+See [blocks and scope](https://github.com/homemade/scl/wiki/Blocks-and-scope) to understand the utility of creating new variables.
 
 ## Conditional assignment or creation
 
