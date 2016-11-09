@@ -17,12 +17,113 @@ Depending on what you're trying to do, none of these things may be an issue. If,
 
 ## Enter SCL
 
-SCL is a simple, declarative, semi-functional language that extends HCL in the
-same way that [Sass](http://sass-lang.com/) extends CSS. What that means is, any
-[properly formatted](https://github.com/fatih/hclfmt) HCL is valid SCL. If you
-really enjoy HCL, you can keep using it exclusively: under the hood, SCL
-'compiles' to HCL. The difference is that now you can explicitly include files,
-use 'mixins' to quickly inject boilerplate code, organise your code, and use properly scoped,
+SCL is a simple, declarative, semi-functional language that extends HCL in the same way that [Sass](http://sass-lang.com/) extends CSS. What that means is, any [properly formatted](https://github.com/fatih/hclfmt) HCL is valid SCL. If you
+really enjoy HCL, you can keep using it exclusively: under the hood, SCL 'compiles' to HCL. The difference is that now you can explicitly include files, use 'mixins' to quickly inject boilerplate code, organise your code, and use properly scoped,
 natural variables.
 
 In addition to the language itself, there is a useful command-line tool than can compile your .scl files and write the output to the terminal, run gold standard tests against you code, and even fetch libraries of code from public version control systems. The syntax of SCL has been carefully designed to promote use in real world projects, and is clearly described in this wiki.
+
+## SCL in action
+
+SCL is the product of _Sepia_, a currently closed-source application for building web applications. This is a bit of valid, tested SCL code that configures a simple application in that system:
+
+``` scl
+include("sepia/*")
+
+$MONGO_URL ?= "localhost/test"
+$HOST      ?= "http://localhost"
+
+server("/app"):
+    database:
+        mongoDB($MONGO_URL)
+    validationPaths(["validation"])
+    assetsDirectory("public")
+
+client:
+    host = $HOST
+
+theme:
+    css("app.css", ["scss/app/*.scss"])
+    js("app.js", ["js/*.js"])
+    dir("images",["assets/images/*.*"])
+
+web:
+    asset("robots.txt", "assets/robots.txt")
+
+    module("/register-now")
+        view("register_now")
+
+    module("/")
+        view("landing")
+            css(["landing.css"])
+```
+
+Even if you're not familiar with the SCL language or _Sepia_ concepts, the code should be fairly intuitive: there are bunch of neatly separated sections that looks a bit like function calls. It's indented a bit like Python, and some of the global variables look like the ones found in a Makefile.
+
+Out of interest, let's compare that to the equivalent HCL code:
+
+``` hcl
+server config {
+  database {
+    engine = "mongo"
+
+    config {
+      url = "localhost/test"
+    }
+  }
+
+  validation {
+    script_paths = ["validation"]
+  }
+
+  assets_directory = "public"
+  root_path        = "/app"
+}
+
+client config {
+  host = "http://localhost"
+}
+
+theme "default" {
+  css "app.css" {
+    paths = ["scss/app/*.scss"]
+  }
+
+  js "app.js" {
+    paths = ["js/*.js"]
+  }
+
+  dir "images" {
+    paths = ["assets/images/*.*"]
+  }
+
+  template_paths         = ["templates/sepia"]
+  master_template        = "master"
+  angular_template_paths = ["templates/angular"]
+}
+
+asset "robots.txt" {
+  source = "assets/robots.txt"
+}
+
+module "/register-now" {
+  view {
+    theme    = "default"
+    template = "register_now"
+  }
+
+  controller = ""
+}
+
+module "/" {
+  view {
+    theme    = "default"
+    template = "landing"
+    css      = ["landing.css"]
+  }
+
+  controller = ""
+}
+```
+
+Those two code blocks contain the same information &mdash; in fact, the HCL code is generated from the SCL. As you can see, the SCL code is only about 46% of the length of the HCL code. SCL has dispensed with the curly braces (though they're optional, as you'll see in the [syntax](/fixme) section) and variables are declared and used in a vaguely natural way. There's an explicit include statement which pulls in code from a standard library, and there's a whole lot of nesting going on. Individual components of the configuration are sorted into neat sections, and there are fewer lines with almost no content.
