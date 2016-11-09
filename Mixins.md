@@ -213,4 +213,4 @@ wrapper {
 
 The call to `__body__()` can be placed anywhere in the mixin, and can be called any number of times.
 
-As documented in the [block and scope](https://github.com/homemade/scl/wiki/Blocks-and-scope) section, the scopes of the caller and the mixin will be merged when the call is made. It therefore possible to create some fairly sophisticated patterns, as illustrated in that section.
+As documented in the [blocks and scope](https://github.com/homemade/scl/wiki/Blocks-and-scope) section, the scopes of the caller and the mixin will be merged when the call is made. It therefore possible to create some fairly sophisticated patterns, as illustrated in that section.
