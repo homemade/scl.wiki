@@ -70,7 +70,7 @@ Aside from making the language flexible, this allows for two distinct 'dialects'
 
 ## Comments
 
-SCL supports C/C++ style block and line comments and hash comments. C-style like comments (`//`) are generally preferable for short comments because they're more consistent with other languages, and C-style block comments are used before [mixins](/scl/mixins) to export documentation.
+SCL supports C/C++ style block and line comments and hash comments. C-style like comments (`//`) are generally preferable for short comments because they're more consistent with other languages, and C-style block comments are used before [mixins FIXME](/scl/mixins) to export documentation. C-Style comments will be omitted from the resulting HCL, but hash comments will be passed through. Note that, since they are part of the HCL, hash comments are subject to variable interpolation.
 
 Some examples of valid comments:
 
@@ -78,10 +78,43 @@ Some examples of valid comments:
 // This is C-style line comment
 block1
     block2 // ...And so is this
-        # This is also a valid comment
+        # This is a valid comment, which will appear in the HCL
         somethingElse = 1
 
 // Multiple
 // lines can be
 // commented like this
+
+/*
+    This is documentation for myMixin, below.
+    Notice the indentation.
+*/
+@myMixin($arg1, $arg2="default")
+    # This is a comment made by the mixin
+    # Hash comments can include variable interpolation:
+    # Mixin arguments: \$arg1 = $arg1, \$arg2 = $arg2
+    block3
+       arg1 = $arg1
+       arg2 = $arg2
+
+// This is the call to myMixin
+myMixin(1)
+```
+
+Running the SCL above results in the following HCL:
+
+``` hcl
+block1 {
+  block2 {
+    # This is a valid comment, which will appear in the HCL
+    somethingElse = 1
+  }
+}
+# This is a comment made by the mixin
+# Hash comments can include variable interpolation:
+# Mixin arguments: $arg1 = 1, $arg2 = "default"
+block3 {
+  arg1 = 1
+  arg2 = "default"
+}
 ```
