@@ -1,5 +1,7 @@
 SCL (Sepia Configuration Language; sometimes pronounced 'shizzle') is a configuration language that extends HashiCorp's [HCL](https://github.com/hashicorp/hcl). The syntax of SCL is concise, intuitive and extremely forgiving. Critically, it also validates much of your configuration by design, so it's harder to configure an application that seems like it should work, but doesn't. It's also something close to a functional programming language, and it's pretty fun to play with.
 
+This wiki concerns the SCL language itself. Documentation on how to use the Go package in your applications (it's very easy) can be found on the [main repostory](https://github.com/homemade/scl) page.
+
 ## Why?
 
 HCL is a really nice thing. It's well structured, friendly to humans and machines, and it's interoperable with JSON. It's reasonably intuitive, tolerant of inconsistent syntax, and well tested in the wild. There are [text editor support packages](https://github.com/fatih/vim-hclfmt) emerging, and some helpful tools as well.
